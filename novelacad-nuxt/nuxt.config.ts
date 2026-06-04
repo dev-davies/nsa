@@ -37,6 +37,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Novel Academy offers world-class training in Solar Energy, AI, Robotics, Web Development, Digital Marketing, and more.' },
         { name: 'keywords', content: 'Solar Academy, Solar Training, Novel Academy, HSE, AI Robotics, Web Development' },
+        { name: 'google-site-verification', content: 'Qo4t4nVyQdIX9W7_ZiXh4bCjSFCJq-0Iy4irN6iiGGM' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
