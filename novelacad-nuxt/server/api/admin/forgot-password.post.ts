@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
 
   const db = getDb()
   const adminRes = await db.execute({
-    sql: `SELECT id, username, email FROM admins WHERE email = ?`,
+    sql: `SELECT id, username, email FROM admins WHERE LOWER(email) = LOWER(?)`,
     args: [email]
   })
   const admin = adminRes.rows[0] as unknown as {

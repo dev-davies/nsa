@@ -21,7 +21,7 @@ export function generateResetToken(): { token: string; hash: string } {
 
 export function getResetTokenExpiry(): string {
   const expiresAt = new Date(Date.now() + RESET_TOKEN_EXPIRY * 1000)
-  return expiresAt.toISOString()
+  return expiresAt.toISOString().slice(0, 19).replace('T', ' ')
 }
 
 export async function getAdminSession(event: H3Event) {

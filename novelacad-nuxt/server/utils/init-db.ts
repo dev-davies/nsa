@@ -35,6 +35,8 @@ export async function initDb() {
       email TEXT NOT NULL UNIQUE,
       role TEXT DEFAULT 'admin',
       password_hash TEXT NOT NULL,
+      reset_token TEXT,
+      reset_token_expires TIMESTAMP,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );`
   ]
@@ -51,11 +53,17 @@ export async function initDb() {
     await db.execute(`ALTER TABLE registrations ADD COLUMN duration TEXT`)
   }
 
-  // Migration: add 'created_at' to admins if missing
+  // Migration: add missing columns to admins table
   const adminColsRes = await db.execute("PRAGMA table_info(admins)")
   const adminCols = adminColsRes.rows as unknown as { name: string }[]
   if (!adminCols.find(c => c.name === 'created_at')) {
     await db.execute(`ALTER TABLE admins ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`)
+  }
+  if (!adminCols.find(c => c.name === 'reset_token')) {
+    await db.execute(`ALTER TABLE admins ADD COLUMN reset_token TEXT`)
+  }
+  if (!adminCols.find(c => c.name === 'reset_token_expires')) {
+    await db.execute(`ALTER TABLE admins ADD COLUMN reset_token_expires TIMESTAMP`)
   }
 
   // Ensure a master admin exists

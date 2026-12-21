@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
   const adminRes = await db.execute({
     sql: `
     SELECT id FROM admins 
-    WHERE reset_token = ? AND reset_token_expires > datetime('now')
+    WHERE reset_token = ? AND datetime(reset_token_expires) > datetime('now')
   `,
     args: [tokenHash]
   })
