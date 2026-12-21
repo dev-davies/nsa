@@ -293,3 +293,32 @@ export function contactAdminHtml(siteUrl: string, data: {
     </p>
   `)
 }
+
+// ─── Template: Admin reply / next steps (→ client) ────────────────────────────
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+export function adminReplyHtml(siteUrl: string, name: string, bodyText: string): string {
+  const paragraphs = escapeHtml(bodyText)
+    .split(/\n{2,}/)
+    .map(p => `<p style="margin:0 0 16px;font-size:15px;color:#1e293b;line-height:1.7;">${p.replace(/\n/g, '<br />')}</p>`)
+    .join('')
+
+  const body = `
+    <p style="margin:0 0 16px;font-size:15px;color:#1e293b;line-height:1.7;">
+      Hi <strong>${escapeHtml(name)}</strong>,
+    </p>
+    ${paragraphs}
+    <p style="margin:28px 0 0;font-size:14px;color:#1e293b;">
+      Warm regards,<br />
+      <strong>The Novel Academy Team</strong>
+    </p>
+  `
+  return emailLayout(siteUrl, body)
+}

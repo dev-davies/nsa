@@ -90,6 +90,9 @@
                   <NuxtLink :to="`/admin/registrations/${reg.id}`" class="p-1.5 text-brand-500 hover:bg-brand-50 rounded-lg transition-colors" title="View">
                     <i class="fas fa-eye text-sm"></i>
                   </NuxtLink>
+                  <button @click="openEmail('registration', reg)" class="p-1.5 text-green-600 hover:bg-green-50 rounded-lg transition-colors" title="Send email">
+                    <i class="fas fa-paper-plane text-sm"></i>
+                  </button>
                   <NuxtLink :to="`/admin/registrations/${reg.id}/edit`" class="p-1.5 text-amber-500 hover:bg-amber-50 rounded-lg transition-colors" title="Edit">
                     <i class="fas fa-edit text-sm"></i>
                   </NuxtLink>
@@ -136,6 +139,9 @@
                 <div class="flex items-center gap-2">
                   <button @click="viewMessage(msg)" class="p-1.5 text-brand-500 hover:bg-brand-50 rounded-lg transition-colors" title="View Message">
                     <i class="fas fa-eye text-sm"></i>
+                  </button>
+                  <button @click="openEmail('message', msg)" class="p-1.5 text-green-600 hover:bg-green-50 rounded-lg transition-colors" title="Reply">
+                    <i class="fas fa-reply text-sm"></i>
                   </button>
                   <button @click="deleteMessage(msg.id)" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Delete">
                     <i class="fas fa-trash text-sm"></i>
@@ -257,14 +263,24 @@
           </div>
         </div>
         <div class="px-8 py-5 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
-          <a :href="`https://mail.google.com/mail/?view=cm&fs=1&to=${selectedMessage.email}&su=Re: ${encodeURIComponent(selectedMessage.subject || '')}`" target="_blank" class="px-6 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all shadow-lg shadow-brand-500/20 flex items-center gap-2">
+          <button @click="openEmail('message', selectedMessage)" class="px-6 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all shadow-lg shadow-brand-500/20 flex items-center gap-2">
             <i class="fas fa-reply text-xs"></i>
-            Reply via Gmail
-          </a>
+            Reply
+          </button>
           <button @click="showViewModal = false" class="px-6 py-2.5 bg-white text-gray-700 border border-gray-200 font-bold rounded-xl hover:bg-gray-50 transition-all">Close</button>
         </div>
       </div>
     </div>
+    <AdminEmailModal
+      :open="emailOpen"
+      :type="emailType"
+      :record-id="emailRecord?.id ?? 0"
+      :recipient-name="emailRecord?.name || emailRecord?.full_name || ''"
+      :recipient-email="emailRecord?.email || ''"
+      :default-subject="emailRecord?.subject"
+      :course="emailRecord?.course"
+      @close="emailOpen = false"
+    />
   </NuxtLayout>
 </template>
 
@@ -397,6 +413,17 @@ async function deleteAdmin(id: number) {
 // Message Modal
 const showViewModal = ref(false)
 const selectedMessage = ref<any>(null)
+
+// Email modal
+const emailOpen = ref(false)
+const emailType = ref<'message' | 'registration'>('message')
+const emailRecord = ref<any>(null)
+
+function openEmail(type: 'message' | 'registration', record: any) {
+  emailType.value = type
+  emailRecord.value = record
+  emailOpen.value = true
+}
 
 function viewMessage(msg: any) {
   selectedMessage.value = msg

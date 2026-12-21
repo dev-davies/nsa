@@ -38,7 +38,20 @@ export async function initDb() {
       reset_token TEXT,
       reset_token_expires TIMESTAMP,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    );`
+    );`,
+    `CREATE TABLE IF NOT EXISTS replies (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      source_type TEXT NOT NULL,
+      source_id INTEGER NOT NULL,
+      to_email TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      body TEXT NOT NULL,
+      sent_by TEXT,
+      status TEXT NOT NULL DEFAULT 'sent',
+      error TEXT,
+      sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );`,
+    `CREATE INDEX IF NOT EXISTS idx_replies_source ON replies (source_type, source_id);`
   ]
 
   // Run schema commands sequentially

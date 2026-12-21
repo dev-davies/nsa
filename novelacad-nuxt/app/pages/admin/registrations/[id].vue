@@ -93,9 +93,9 @@
               <NuxtLink :to="`/admin/registrations/${reg.id}/edit`" class="flex items-center gap-3 w-full px-4 py-3 bg-amber-50 text-amber-700 font-semibold rounded-xl hover:bg-amber-100 transition-colors text-sm">
                 <i class="fas fa-edit"></i> Edit Registration
               </NuxtLink>
-              <a :href="`https://mail.google.com/mail/?view=cm&fs=1&to=${reg.email}`" target="_blank" class="flex items-center gap-3 w-full px-4 py-3 bg-brand-50 text-brand-700 font-semibold rounded-xl hover:bg-brand-100 transition-colors text-sm">
-                <i class="fas fa-envelope"></i> Email Applicant (Gmail)
-              </a>
+              <button @click="emailOpen = true" class="flex items-center gap-3 w-full px-4 py-3 bg-brand-50 text-brand-700 font-semibold rounded-xl hover:bg-brand-100 transition-colors text-sm">
+                <i class="fas fa-paper-plane"></i> Send Email / Next Steps
+              </button>
 
               <button @click="deleteReg" class="flex items-center gap-3 w-full px-4 py-3 bg-gray-50 text-gray-500 font-semibold rounded-xl hover:bg-gray-100 transition-colors text-sm mt-4">
                 <i class="fas fa-trash"></i> Delete Registration
@@ -120,6 +120,16 @@
       <p class="text-gray-500">Registration not found.</p>
       <NuxtLink to="/admin/dashboard" class="btn-primary mt-4 inline-flex">Back to Dashboard</NuxtLink>
     </div>
+    <AdminEmailModal
+      v-if="reg"
+      :open="emailOpen"
+      type="registration"
+      :record-id="reg.id"
+      :recipient-name="reg.full_name"
+      :recipient-email="reg.email"
+      :course="reg.course"
+      @close="emailOpen = false"
+    />
   </NuxtLayout>
 </template>
 
@@ -129,6 +139,7 @@ definePageMeta({ layout: false })
 
 const route = useRoute()
 const id = route.params.id
+const emailOpen = ref(false)
 
 const { data: reg, pending } = await useFetch<any>(`/api/admin/registrations/${id}`)
 
