@@ -17,6 +17,21 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Please fill in all required fields.' })
   }
 
+  assertTextFields(body, {
+    fullName: 100, email: 254, phoneNumber: 30, dob: 20, sex: 20, nationality: 60, state: 60,
+    address: 300, course: 100, duration: 60, educationLevel: 60, qualification: 200,
+    courseGoals: 2000, experience: 2000, infoSource: 60,
+  })
+  if (!isEmail(body.email)) {
+    throw createError({ statusCode: 400, statusMessage: 'Please enter a valid email address.' })
+  }
+  if (!COURSES.includes(body.course)) {
+    throw createError({ statusCode: 400, statusMessage: 'Please select a valid course.' })
+  }
+  // The IP limit is generous: a whole class may register from one network.
+  await rateLimit(event, 'register', 30, 3600)
+  await rateLimit(event, 'register-email', 3, 86400, body.email.toLowerCase())
+
   const db = getDb()
   await db.execute({
     sql: `

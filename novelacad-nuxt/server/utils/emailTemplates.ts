@@ -1,3 +1,5 @@
+import { escapeHtml } from './validate'
+
 // ─── Shared layout ───────────────────────────────────────────────────────────
 
 function emailLayout(siteUrl: string, bodyContent: string): string {
@@ -90,6 +92,8 @@ function emailLayout(siteUrl: string, bodyContent: string): string {
 // ─── Template: Registration confirmation (→ applicant) ────────────────────────
 
 export function registrationConfirmationHtml(siteUrl: string, firstName: string, course: string): string {
+  firstName = escapeHtml(firstName)
+  course = escapeHtml(course)
   const body = `
     <h1 style="margin:0 0 8px;font-size:26px;font-weight:800;color:#0b0f2b;">
       Application Received! 🎉
@@ -161,6 +165,7 @@ export function registrationAdminHtml(siteUrl: string, data: {
   educationLevel: string
 }): string {
   const adminUrl = `${siteUrl}/admin/login`
+  data = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, escapeHtml(v)])) as typeof data
 
   const row = (label: string, value: string) => `
     <tr>
@@ -223,6 +228,8 @@ export function contactAdminHtml(siteUrl: string, data: {
   subject: string
   message: string
 }): string {
+  const rawSubject = data.subject
+  data = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, escapeHtml(v)])) as typeof data
   return emailLayout(siteUrl, `
     <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#16a34a;text-transform:uppercase;letter-spacing:1px;">
       💬 New Contact Message
@@ -280,7 +287,7 @@ export function contactAdminHtml(siteUrl: string, data: {
     <table cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
       <tr>
         <td style="background:linear-gradient(135deg,#16a34a,#15803d);border-radius:10px;padding:14px 32px;text-align:center;">
-          <a href="mailto:${data.email}?subject=Re: ${encodeURIComponent(data.subject || 'Your message')}"
+          <a href="mailto:${data.email}?subject=Re: ${encodeURIComponent(rawSubject || 'Your message')}"
              style="color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">
             Reply to ${data.name} →
           </a>
@@ -295,14 +302,6 @@ export function contactAdminHtml(siteUrl: string, data: {
 }
 
 // ─── Template: Admin reply / next steps (→ client) ────────────────────────────
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
 
 export function adminReplyHtml(siteUrl: string, name: string, bodyText: string): string {
   const paragraphs = escapeHtml(bodyText)

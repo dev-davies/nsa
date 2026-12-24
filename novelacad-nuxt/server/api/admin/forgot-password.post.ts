@@ -5,6 +5,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Valid email is required.' })
   }
 
+  await rateLimit(event, 'forgot-password', 5, 3600)
+
   const db = getDb()
   const adminRes = await db.execute({
     sql: `SELECT id, username, email FROM admins WHERE LOWER(email) = LOWER(?)`,

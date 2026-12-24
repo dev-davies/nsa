@@ -6,6 +6,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Username and password are required.' })
   }
 
+  await rateLimit(event, 'login', 10, 900)
+
   const db = getDb()
   const adminRes = await db.execute({
     sql: `SELECT * FROM admins WHERE username = ?`,

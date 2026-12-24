@@ -11,6 +11,12 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Please fill in all required fields.' })
   }
 
+  assertTextFields(body, { name: 100, email: 254, subject: 150, message: 5000 })
+  if (!isEmail(email)) {
+    throw createError({ statusCode: 400, statusMessage: 'Please enter a valid email address.' })
+  }
+  await rateLimit(event, 'contact', 5, 3600)
+
   const db = getDb()
   await db.execute({
     sql: `INSERT INTO messages (name, email, subject, message, submitted_at)

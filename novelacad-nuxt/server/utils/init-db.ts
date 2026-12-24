@@ -51,7 +51,12 @@ export async function initDb() {
       error TEXT,
       sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );`,
-    `CREATE INDEX IF NOT EXISTS idx_replies_source ON replies (source_type, source_id);`
+    `CREATE INDEX IF NOT EXISTS idx_replies_source ON replies (source_type, source_id);`,
+    `CREATE TABLE IF NOT EXISTS rate_limits (
+      key TEXT NOT NULL,
+      expires_at INTEGER NOT NULL
+    );`,
+    `CREATE INDEX IF NOT EXISTS idx_rate_limits_key ON rate_limits (key);`
   ]
 
   // Run schema commands sequentially

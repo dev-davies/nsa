@@ -13,7 +13,10 @@ export default defineEventHandler(async (event) => {
   ])
 
   const csvLines = [headers, ...rows].map(row =>
-    row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')
+    row.map((cell) => {
+      const text = String(cell ?? '').replace(/^[=+\-@\t\r]/, "'$&")
+      return `"${text.replace(/"/g, '""')}"`
+    }).join(',')
   )
   const csv = csvLines.join('\r\n')
 
