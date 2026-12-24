@@ -2,7 +2,7 @@
   <div>
     <!-- Hero Section -->
     <section class="relative bg-gradient-to-br from-blue-600 via-blue-500 to-blue-700 text-white overflow-hidden min-h-[85vh] flex items-center"
-      :style="{ backgroundImage: 'url(/img/bannerhere.png)', backgroundSize: 'cover', backgroundPosition: 'center' }">
+      :style="{ backgroundImage: 'url(/img/bannerhere.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }">
       <!-- Dark overlay to improve text visibility -->
       <div class="absolute inset-0 bg-black/40"></div>
 
@@ -77,7 +77,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div class="relative">
             <div class="rounded-3xl overflow-hidden shadow-2xl">
-              <img src="/img/academy building.png" alt="Novel Academy Building" class="w-full h-[500px] object-cover" />
+              <img src="/img/academy building.webp" alt="Novel Academy Building" class="w-full h-[500px] object-cover" />
             </div>
             <div class="absolute -bottom-6 -right-6 bg-brand-500 text-white rounded-2xl p-6 shadow-xl">
               <div class="text-4xl font-black font-heading">10+</div>
@@ -144,7 +144,7 @@
             </div>
           </div>
           <div class="rounded-3xl overflow-hidden shadow-2xl">
-            <img src="/img/why choose us.png" alt="Why Choose Novel Academy" class="w-full h-[500px] object-cover" />
+            <img src="/img/why choose us.webp" alt="Why Choose Novel Academy" class="w-full h-[500px] object-cover" />
           </div>
         </div>
       </div>
@@ -238,14 +238,14 @@ useHead({ title: 'Novel Academy - Where Innovation Meets Sustainability' })
 
 const selectedCourse = ref('')
 const courses = [
-  { slug: 'solar-design-installation', name: 'Solar Design & Installation', img: 'solar install.png', desc: 'Master solar system design and installation with hands-on, industry-ready training.', duration: '3-12 Months' },
-  { slug: 'solarpreneurship', name: 'Solarpreneurship', img: 'solarprenuer.png', desc: 'Learn how to start, manage, and scale a profitable solar energy business.', duration: '3-12 Months' },
-  { slug: 'repair-maintenance', name: 'Repair & Maintenance', img: 'repair.png', desc: 'Gain practical skills to diagnose, repair, and maintain solar power systems.', duration: '3-12 Months' },
-  { slug: 'hse-management', name: 'HSE Management', img: 'hse.png', desc: 'Train in essential Health, Safety, and Environment standards for safe project operations.', duration: '3-12 Months' },
-  { slug: 'research-automation', name: 'Research & Automation', img: 'robotics.png', desc: 'Learn to automate processes and conduct data-driven research using modern technological tools.', duration: '3-12 Months' },
-  { slug: 'web-development', name: 'Web Development', img: 'webdev.png', desc: 'Design and build modern, responsive websites using industry-standard tools.', duration: '3-12 Months' },
-  { slug: 'app-development', name: 'App Development', img: 'app-dev.png', desc: 'Build beautiful, fast mobile apps using Flutter and Dart with hands-on projects.', duration: '3-12 Months' },
-  { slug: 'digital-marketing', name: 'Digital Marketing', img: 'digital.png', desc: 'Learn result-driven digital marketing skills to grow brands and businesses online.', duration: '3-12 Months' },
+  { slug: 'solar-design-installation', name: 'Solar Design & Installation', img: 'solar install.webp', desc: 'Master solar system design and installation with hands-on, industry-ready training.', duration: '3-12 Months' },
+  { slug: 'solarpreneurship', name: 'Solarpreneurship', img: 'solarprenuer.webp', desc: 'Learn how to start, manage, and scale a profitable solar energy business.', duration: '3-12 Months' },
+  { slug: 'repair-maintenance', name: 'Repair & Maintenance', img: 'repair.webp', desc: 'Gain practical skills to diagnose, repair, and maintain solar power systems.', duration: '3-12 Months' },
+  { slug: 'hse-management', name: 'HSE Management', img: 'hse.webp', desc: 'Train in essential Health, Safety, and Environment standards for safe project operations.', duration: '3-12 Months' },
+  { slug: 'research-automation', name: 'Research & Automation', img: 'robotics.webp', desc: 'Learn to automate processes and conduct data-driven research using modern technological tools.', duration: '3-12 Months' },
+  { slug: 'web-development', name: 'Web Development', img: 'webdev.webp', desc: 'Design and build modern, responsive websites using industry-standard tools.', duration: '3-12 Months' },
+  { slug: 'app-development', name: 'App Development', img: 'app-dev.webp', desc: 'Build beautiful, fast mobile apps using Flutter and Dart with hands-on projects.', duration: '3-12 Months' },
+  { slug: 'digital-marketing', name: 'Digital Marketing', img: 'digital.webp', desc: 'Learn result-driven digital marketing skills to grow brands and businesses online.', duration: '3-12 Months' },
 ]
 
 const stats = [
